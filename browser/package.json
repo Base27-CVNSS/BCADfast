@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "scripts": {
+    "bundle": "esbuild ui.js --bundle --format=esm --minify --legal-comments=eof --outfile=extension/app.js"
+  },
+  "dependencies": {
+    "@mapbox/shp-write": "0.4.3",
+    "jsts": "2.12.1",
+    "jszip": "3.10.1",
+    "proj4": "2.19.10"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "type": "module"
+}

@@ -1,0 +1,11 @@
+[package]
+name = "cad_offline"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib","rlib"]
+
+[dependencies]
+ezdgn-core = { path = "../vendor/crates/ezdgn-core" }
+serde_json = "1"

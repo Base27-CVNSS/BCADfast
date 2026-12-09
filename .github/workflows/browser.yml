@@ -1,0 +1,43 @@
+name: Offline cadastral extension
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['browser/**', '.github/workflows/browser.yml']
+permissions:
+  contents: write
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: browser
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up WebAssembly build
+        run: |
+          rustup toolchain install 1.91.1 --profile minimal --target wasm32-unknown-unknown
+          rustup override set 1.91.1
+          curl -fLsS https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz | tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+      - name: Build and test geometry
+        run: bash build.sh
+      - name: Exercise the extension in Chromium offline
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser-venv"
+          source "$RUNNER_TEMP/browser-venv/bin/activate"
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python tests/browser.py
+      - name: Publish extension package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./extension/manifest.json').version")
+          tag="browser-v$version"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" SoThua-Offline.zip --target "$GITHUB_SHA" --prerelease --latest=false --title "Sổ thửa offline $version" --notes "Giải nén ZIP và chọn Tải tiện ích đã giải nén trong Chrome hoặc Edge. Xem hướng dẫn trong browser/README.md."
+          fi

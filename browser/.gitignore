@@ -1,0 +1,6 @@
+/extension/app.js
+/extension/cad*
+/node_modules/
+/vendor/
+/core/target/
+*.zip
