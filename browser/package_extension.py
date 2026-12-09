@@ -10,7 +10,7 @@ def add_licenses(z, root, prefix):
             z.write(f, "licenses/" + prefix + "/" + f.name)
 
 with zipfile.ZipFile("SoThua-Offline.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-    for name in ("manifest.json","index.html","open.js","style.css","app.js","cad_bg.wasm"):
+    for name in ("manifest.json","index.html","open.js","style.css","app.js","cad_bg.wasm","34-vbhn.pdf"):
         archive.write(Path("extension")/name,name)
     archive.write("README.md","HUONG-DAN.md")
     archive.write("vendor/LICENSE","licenses/ezdgn/LICENSE")

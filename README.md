@@ -1,4 +1,8 @@
-# BCADfast · BCADpro cho Windows
+# BCADfast · Bản đồ và hồ sơ địa chính
+
+[Trang giới thiệu và khả năng DGN](https://base27-cvnss.github.io/BCADfast/) · [Tải Sổ thửa Offline 0.2.0](https://github.com/Base27-CVNSS/BCADfast/releases/download/browser-v0.2.0/SoThua-Offline.zip) · [Hướng dẫn extension](browser/README.md)
+
+## BCADpro cho Windows
 
 [Tải bộ cài BCADpro từ GitHub](https://github.com/Base27-CVNSS/BCADfast/releases/latest/download/BCADpro-Setup-latest.exe) · [Các phiên bản](https://github.com/Base27-CVNSS/BCADfast/releases) · [Tải bản 2026.1207.1700.30 từ BCADfast](https://download.bcadfast.vn/bcadpro/stable/BCADpro-Setup-20261207-170030.exe)
 

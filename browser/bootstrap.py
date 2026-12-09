@@ -16,3 +16,9 @@ with tarfile.open(fileobj=io.BytesIO(data)) as archive:
             dest = root / "vendor" / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(archive.extractfile(item).read())
+
+# Keep the ministry's complete signed document intact, including its appendices.
+forms = urllib.request.urlopen("https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/34-vbhn-bnnmt.pdf",timeout=120).read()
+if hashlib.sha256(forms).hexdigest() != "f5359fc7464c668f2b955e44fed7956b10df8d0b737194172bdfe86b7c9eae85":
+    raise ValueError("Bản VBHN tải về khác bản đã đối chiếu")
+(root/"extension"/"34-vbhn.pdf").write_bytes(forms)

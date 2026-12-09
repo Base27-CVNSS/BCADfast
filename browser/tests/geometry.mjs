@@ -5,3 +5,7 @@ const line=c=>({type:'LineString',coordinates:c});
 const parts=split(parcel,line([[20,-5],[20,35]]));assert.deepEqual(parts.map(area),[600,600]);assert.equal(area(merge(...parts)),1200);
 assert.ok(Math.abs(area(areaCut(parcel,220)[0])-220)<1e-7);assert.throws(()=>areaCut(parcel,1300));assert.throws(()=>merge(parcel,parcel));
 assert.equal(area(topology([line([[0,0],[1,0],[1,1],[0,0]])])[0]),0.5);
+import {splinePaths} from '../cad-view.js';
+const records=[{kind:'B-SPLINE',id:9,order:3,poles:3,knots:0},{kind:'POLES',parent:9,points:[[0,0],[1,2],[2,0]]}];
+assert.deepEqual(splinePaths(records)[0].coordinates[20],[1,1]);
+assert.equal(splinePaths([{...records[0],closed:true},records[1]]).length,0);
