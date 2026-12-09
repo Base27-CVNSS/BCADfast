@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: browser
@@ -31,6 +31,8 @@ jobs:
           source "$RUNNER_TEMP/browser-venv/bin/activate"
           pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
+          curl -fLsS --retry 2 https://github.com/Base27-CVNSS/BCADfast/releases/download/v2026.1207.1700.30/BCADpro-Setup-latest.exe -o "$RUNNER_TEMP/bcad.exe"
+          export BCAD_FIXTURE_INSTALLER="$RUNNER_TEMP/bcad.exe"
           python tests/browser.py
       - name: Publish extension package
         env:
