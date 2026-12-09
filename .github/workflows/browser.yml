@@ -1,6 +1,8 @@
 name: Offline cadastral extension
 on:
   workflow_dispatch:
+  pull_request:
+    paths: ['browser/**', '.github/workflows/browser.yml']
   push:
     branches: [main]
     paths: ['browser/**', '.github/workflows/browser.yml']
@@ -23,6 +25,8 @@ jobs:
           rustup override set 1.91.1
           curl -fLsS https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz | tar xz -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+      - name: Check CAD/GIS parcel contract
+        run: node tests/cadgis-contract.mjs
       - name: Build and test geometry
         run: bash build.sh
       - name: Exercise the extension in Chromium offline
@@ -35,6 +39,7 @@ jobs:
           export BCAD_FIXTURE_INSTALLER="$RUNNER_TEMP/bcad.exe"
           python tests/browser.py
       - name: Publish extension package
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
